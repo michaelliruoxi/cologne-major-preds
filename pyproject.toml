@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cologne-pickems"
+version = "0.1.0"
+description = "IEM Cologne Major 2026 Stage 1 Pick'Em predictor"
+requires-python = ">=3.11"
+dependencies = [
+  "beautifulsoup4",
+  "numpy",
+  "pandas",
+  "pydantic>=2",
+  "rich",
+  "scikit-learn",
+  "scipy",
+  "typer",
+]
+
+[project.scripts]
+cologne-pickems = "cologne_pickems.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
